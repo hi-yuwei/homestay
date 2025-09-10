@@ -66,9 +66,9 @@ onLoad(options => {
 
 <style scoped lang="scss">
 .article-detail {
-    background-color: #f8f8f8;
-    font-size: 14px;
     padding: 20rpx;
+
+    font-size: 28rpx;
 }
 
 .header {
@@ -76,11 +76,11 @@ onLoad(options => {
 }
 
 .title {
+    margin-bottom: 16rpx;
     font-size: 36rpx;
     font-weight: bold;
-    color: #333;
     line-height: 1.5;
-    margin-bottom: 16rpx;
+    color: #333;
 }
 
 .time {
@@ -89,10 +89,10 @@ onLoad(options => {
 }
 
 .content {
-    background-color: white;
-    border-radius: 12rpx;
     padding: 20rpx;
     margin-bottom: 30rpx;
+    background-color: white;
+    border-radius: 12rpx;
 }
 
 /* rich-text样式 */
@@ -116,8 +116,8 @@ onLoad(options => {
 .rich-text img {
     max-width: 100%;
     height: auto;
-    border-radius: 8rpx;
     margin: 16rpx 0;
+    border-radius: 8rpx;
 }
 
 .share-container {
@@ -127,16 +127,16 @@ onLoad(options => {
 }
 
 .share-btn {
-    width: 100%;
-    padding: 24rpx;
-    background-color: #ffcc00;
-    color: #333;
-    font-size: 32rpx;
-    border-radius: 12rpx;
-    border: none;
     display: flex;
     align-items: center;
     justify-content: center;
+    width: 100%;
+    padding: 24rpx;
+    font-size: 32rpx;
+    color: #333;
+    background-color: #ffcc00;
+    border: none;
+    border-radius: 12rpx;
 }
 
 .share-icon {

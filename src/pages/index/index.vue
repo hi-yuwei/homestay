@@ -598,6 +598,7 @@ $text-color: #333;
             }
             .title-more {
                 padding: 10rpx;
+                font-size: 24rpx;
                 background-color: #eee;
                 border-radius: 10rpx;
             }

@@ -439,6 +439,12 @@ const guideList = ref([
     }
 ])
 
+const goToGuide = (guide: any) => {
+    uni.navigateTo({
+        url: `/pages_theme/article/index?articleData=${encodeURIComponent(JSON.stringify(guide))}`
+    })
+}
+
 onShow(() => {
     if (uni.getStorageSync('goodsInfo')) {
         let goodsInfo = JSON.parse(uni.getStorageSync('goodsInfo') || '{}')

@@ -24,13 +24,13 @@
             </view>
 
             <!-- 地址与地图 -->
-            <view class="address-section" v-if="latitude && longitude">
+            <view v-if="latitude && longitude" class="address-section">
                 <text class="address">{{ content.address }}</text>
                 <map class="map-container" :latitude="latitude" :longitude="longitude" :markers="markers" :scale="16" />
             </view>
 
             <!-- 时间选择和服务保障 -->
-            <view class="select-section" v-if="content.type == 'homestay'">
+            <view v-if="content.type == 'homestay'" class="select-section">
                 <view class="date-section">
                     <view class="date-item">
                         <text class="date-text">{{ checkInDate }}</text>
@@ -47,7 +47,7 @@
                 </view>
 
                 <!-- <uni-calendar ref="calendar" class="uni-calendar--hook" :clear-date="true" :date="info.date" :insert="info.insert" :lunar="info.lunar" :startDate="info.startDate" :endDate="info.endDate" :range="info.range" @confirm="confirm" @close="close" /> -->
-                <uni-calendar ref="calendarRef" :insert="false" @confirm="handleConfirm" :start-date="info.startDate" range />
+                <uni-calendar ref="calendarRef" :insert="false" :start-date="info.startDate" range @confirm="handleConfirm" />
             </view>
 
             <!-- 图文详情标签页 -->
@@ -74,7 +74,7 @@
             <!-- 设施服务内容 -->
             <view v-show="activeTab === 'facility'" class="description">
                 <view class="facility-list">
-                    <view class="facility-item" v-for="(item, index) in facilityList" :key="index">
+                    <view v-for="(item, index) in facilityList" :key="index" class="facility-item">
                         <text class="facility-icon">✅</text>
                         <text class="facility-text">{{ item }}</text>
                     </view>
@@ -244,6 +244,8 @@ const bookRoom = () => {
 // 打开日历选择器
 const openCalendar = async () => {
     await nextTick()
+
+    console.log(calendarRef)
     calendarRef.value.open()
 }
 
@@ -310,8 +312,8 @@ onShareTimeline(() => {})
 
 <style scoped lang="scss">
 .container {
-    background-color: #f8f8f8;
     font-size: 14px;
+    background-color: #f8f8f8;
 }
 
 .main {
@@ -320,8 +322,8 @@ onShareTimeline(() => {})
 
 .image-gallery {
     height: 800rpx;
-    border-radius: 12rpx;
     margin-bottom: 20rpx;
+    border-radius: 12rpx;
 }
 
 .image-item {
@@ -339,23 +341,23 @@ onShareTimeline(() => {})
 
 .price-value {
     font-size: 48rpx;
-    color: #ff4f4f;
     font-weight: bold;
+    color: #ff4f4f;
 }
 
 .advantage-btn {
-    background-color: #ffcc00;
-    color: #333;
-    font-size: 28rpx;
     padding: 8rpx 16rpx;
-    border-radius: 20rpx;
+    font-size: 28rpx;
+    color: #333;
+    background-color: #ffcc00;
     border: none;
+    border-radius: 20rpx;
 }
 
 .title-section {
     display: flex;
-    justify-content: space-between;
     align-items: center;
+    justify-content: space-between;
     margin-bottom: 20rpx;
 }
 
@@ -376,13 +378,13 @@ onShareTimeline(() => {})
 }
 
 .address-section {
-    background-color: white;
-    padding: 20rpx;
-    border-radius: 12rpx;
-    margin-bottom: 20rpx;
     display: flex;
     flex-direction: column;
     gap: 8rpx;
+    padding: 20rpx;
+    margin-bottom: 20rpx;
+    background-color: white;
+    border-radius: 12rpx;
 }
 
 .store-name {
@@ -391,15 +393,15 @@ onShareTimeline(() => {})
 }
 
 .address {
-    color: #666;
     font-size: 28rpx;
+    color: #666;
 }
 
 .map-link {
+    margin-top: 8rpx;
+    font-size: 28rpx;
     color: #007aff;
     text-align: right;
-    font-size: 28rpx;
-    margin-top: 8rpx;
 }
 
 .select-section {
@@ -408,8 +410,8 @@ onShareTimeline(() => {})
 
 .item {
     display: flex;
-    justify-content: space-between;
     align-items: center;
+    justify-content: space-between;
     padding: 20rpx 0;
     border-bottom: 1rpx solid #eee;
 }
@@ -419,8 +421,8 @@ onShareTimeline(() => {})
 }
 
 .content {
-    color: #333;
     flex: 1;
+    color: #333;
 }
 
 .arrow {
@@ -446,10 +448,10 @@ onShareTimeline(() => {})
 }
 
 .description {
-    background-color: white;
     padding: 20rpx;
-    border-radius: 12rpx;
     margin-bottom: 20rpx;
+    background-color: white;
+    border-radius: 12rpx;
     .facility-list {
         display: flex;
         flex-wrap: wrap;
@@ -458,21 +460,21 @@ onShareTimeline(() => {})
         border-top: 1rpx solid #eee;
         border-bottom: 1rpx solid #eee;
         .facility-item {
-            width: 30%;
             display: flex;
             align-items: center;
+            width: 30%;
             padding: 10rpx 0;
-            border-bottom: 1rpx solid #eee;
             font-size: 28rpx;
+            border-bottom: 1rpx solid #eee;
             .facility-icon {
-                color: #00c853;
                 margin-right: 10rpx;
                 font-size: 24rpx;
+                color: #00c853;
             }
 
             .facility-text {
-                color: #333;
                 flex: 1;
+                color: #333;
             }
         }
     }
@@ -486,11 +488,11 @@ onShareTimeline(() => {})
 .book-btn {
     width: 100%;
     padding: 24rpx;
-    background-color: #ffcc00;
-    color: #333;
-    font-size: 32rpx;
-    border-radius: 12rpx;
     margin-top: 20rpx;
+    font-size: 32rpx;
+    color: #333;
+    background-color: #ffcc00;
+    border-radius: 12rpx;
 }
 
 .date-section {
@@ -498,10 +500,10 @@ onShareTimeline(() => {})
     align-items: center;
     justify-content: space-between;
     padding: 20rpx 0;
-    background-color: white;
-    border-radius: 12rpx;
     margin-bottom: 20rpx;
     font-size: 28rpx;
+    background-color: white;
+    border-radius: 12rpx;
 
     .date-item {
         display: flex;
@@ -516,39 +518,39 @@ onShareTimeline(() => {})
     }
 
     .date-label {
-        color: #999;
         font-size: 24rpx;
+        color: #999;
     }
 
     .date-divider {
-        color: #999;
-        font-size: 32rpx;
         margin: 0 20rpx;
+        font-size: 32rpx;
+        color: #999;
     }
 
     .calendar-btn {
-        background-color: #f0f0f0;
         padding: 10rpx 20rpx;
-        border-radius: 20rpx;
         font-size: 24rpx;
         color: #666;
         cursor: pointer;
+        background-color: #f0f0f0;
+        border-radius: 20rpx;
     }
 }
 
 .tabs {
     display: flex;
     gap: 40rpx;
+    padding-bottom: 10rpx;
     margin-bottom: 20rpx;
     border-bottom: 1rpx solid #eee;
-    padding-bottom: 10rpx;
 
     .tab-item {
         padding: 12rpx 24rpx;
         font-size: 30rpx;
         color: #999;
-        border-bottom: 4rpx solid transparent;
         cursor: pointer;
+        border-bottom: 4rpx solid transparent;
     }
 
     .tab-item.active {
@@ -559,47 +561,47 @@ onShareTimeline(() => {})
 
 .booking-rules-container {
     padding: 20rpx;
-    border-radius: 12rpx;
     background-color: white;
+    border-radius: 12rpx;
 
     .rule-item {
-        margin-bottom: 20rpx;
         padding-bottom: 20rpx;
+        margin-bottom: 20rpx;
         border-bottom: 1rpx solid #eee;
 
         &:last-child {
-            border-bottom: none;
-            margin-bottom: 0;
             padding-bottom: 0;
+            margin-bottom: 0;
+            border-bottom: none;
         }
     }
 
     .rule-title {
+        display: flex;
+        gap: 8rpx;
+        align-items: center;
+        margin-bottom: 10rpx;
         font-size: 32rpx;
         font-weight: bold;
         color: #333;
-        margin-bottom: 10rpx;
-        display: flex;
-        align-items: center;
-        gap: 8rpx;
 
         &::before {
+            color: #f '4f' f;
             content: '⚠️';
-            color: #ff4f4f;
         }
     }
 
     .rule-label {
-        font-size: 28rpx;
-        color: #666;
-        font-weight: bold;
         margin-bottom: 8rpx;
+        font-size: 28rpx;
+        font-weight: bold;
+        color: #666;
     }
 
     .rule-content {
         font-size: 26rpx;
-        color: #333;
         line-height: 1.6;
+        color: #333;
     }
 
     .policy-list {
@@ -610,11 +612,11 @@ onShareTimeline(() => {})
 
         .policy-item {
             padding: 6rpx 12rpx;
-            background-color: #f5f5f5;
-            border-radius: 12rpx;
             font-size: 24rpx;
             color: #666;
+            background-color: #f5f5f5;
             border: 1rpx solid #ddd;
+            border-radius: 12rpx;
         }
     }
 }
