@@ -1,0 +1,74 @@
+page {
+    background: #fff;
+}
+view,
+text,
+input,
+scroll-view {
+    box-sizing: border-box;
+    font-size: 28rpx;
+    font-family: system-ui, -apple-system, BlinkMacSystemFont, 'PingFang SC', 'Helvetica Neue', STHeiti, 'Microsoft Yahei', Tahoma, Simsun, Arial, sans-serif;
+}
+image {
+    display: block;
+    width: 100%;
+}
+/*  #ifdef  MP-ALIPAY  */
+input {
+    padding-left: 0;
+    text-indent: -8rpx;
+}
+textarea {
+    padding-left: 0;
+    font-size: 28rpx;
+    text-indent: -2rpx;
+}
+video {
+    width: 100%;
+}
+/*  #endif  */
+.canvas {
+    position: fixed !important;
+    top: 0 !important;
+    left: 0 !important;
+    display: block !important;
+    width: 100% !important;
+    height: 100% !important;
+    z-index: 10;
+}
+/* 解决小程序和app滚动条的问题 */
+/* #ifdef MP || APP-PLUS */
+:deep(::-webkit-scrollbar) {
+    display: none;
+    width: 0 !important;
+    height: 0 !important;
+    -webkit-appearance: none;
+    background: transparent;
+    color: transparent;
+}
+/* #endif */
+
+/* 解决H5 的问题 */
+/* #ifdef H5 */
+:deep(uni-scroll-view .uni-scroll-view::-webkit-scrollbar) {
+    /* 隐藏滚动条，但依旧具备可以滚动的功能 */
+    display: none;
+    width: 0 !important;
+    height: 0 !important;
+    -webkit-appearance: none;
+    background: transparent;
+    color: transparent;
+}
+/* #endif */
+
+canvas {
+    touch-action: none;
+}
+
+map {
+    width: 100%;
+}
+
+button::after {
+    border: none;
+}

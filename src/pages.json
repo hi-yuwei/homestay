@@ -1,0 +1,125 @@
+{
+    "easycom": {
+        "autoscan": true,
+        "custom": {
+            "^wd-(.*)": "wot-design-uni/components/wd-$1/wd-$1.vue",
+            "^cu-(.*)": "@/components/cu-$1/index.vue"
+        }
+    },
+
+    "pages": [
+        {
+            "path": "pages/index/index",
+            "style": {
+                "navigationBarTitleText": "",
+                "navigationStyle": "custom"
+            }
+        },
+        {
+            "path": "pages/theme/theme",
+            "style": {
+                "navigationBarTitleText": "",
+                "navigationStyle": "custom"
+            }
+        },
+        {
+            "path": "pages/cart/cart",
+            "style": {
+                "navigationBarTitleText": "",
+                "navigationStyle": "custom"
+            }
+        },
+        {
+            "path": "pages/mine/mine",
+            "style": {
+                "navigationStyle": "custom"
+            }
+        }
+    ],
+    "subPackages": [
+        {
+            "root": "pages_theme",
+            "pages": [
+                {
+                    "navigationBarTitleText": "",
+                    "path": "homestay-details/index"
+                },
+                {
+                    "navigationBarTitleText": "",
+                    "path": "category/index"
+                },
+                {
+                    "navigationBarTitleText": "",
+                    "path": "article/index"
+                },
+                {
+                    "navigationBarTitleText": "",
+                    "path": "order-confirm/index"
+                }
+            ]
+        },
+        {
+            "root": "pages_mine",
+            "pages": [
+                {
+                    "navigationBarTitleText": "修改资料",
+                    "path": "profile-info/index"
+                },
+                {
+                    "navigationBarTitleText": "登录",
+                    "path": "login/index"
+                },
+                {
+                    "navigationBarTitleText": "我的订单",
+                    "path": "order/list/index"
+                },
+                {
+                    "navigationBarTitleText": "关于",
+                    "path": "about/index"
+                },
+                {
+                    "navigationBarTitleText": "",
+                    "path": "address/list/index"
+                }
+            ]
+        }
+    ],
+    "tabBar": {
+        "color": "#999999",
+        "selectedColor": "#FCC600",
+        "borderStyle": "black",
+        "backgroundColor": "#ffffff",
+        "list": [
+            {
+                "pagePath": "pages/index/index",
+                "text": "首页",
+                "iconPath": "/static/icons/icon-index.png",
+                "selectedIconPath": "/static/icons/icon-index-active.png"
+            },
+            {
+                "pagePath": "pages/theme/theme",
+                "text": "民宿",
+                "iconPath": "/static/icons/icon-stay.png",
+                "selectedIconPath": "/static/icons/icon-stay-active.png"
+            },
+            {
+                "pagePath": "pages/cart/cart",
+                "text": "攻略",
+                "iconPath": "/static/icons/icon-car.png",
+                "selectedIconPath": "/static/icons/icon-car-active.png"
+            },
+            {
+                "pagePath": "pages/mine/mine",
+                "text": "我的",
+                "iconPath": "/static/icons/icon-mine.png",
+                "selectedIconPath": "/static/icons/icon-mine-active.png"
+            }
+        ]
+    },
+    "globalStyle": {
+        "navigationBarTextStyle": "black",
+        "navigationBarTitleText": "",
+        "navigationBarBackgroundColor": "#F8F8F8",
+        "backgroundColor": "#F8F8F8"
+    }
+}
