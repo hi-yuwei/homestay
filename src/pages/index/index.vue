@@ -8,27 +8,30 @@
         </swiper>
 
         <!-- 导航标签 -->
-        <view class="nav-tabs">
+        <!--         <view class="nav-tabs">
             <view v-for="(tab, index) in navTabs" :key="index" class="nav-tab" @click="handleTabClick(tab)">
                 <image :src="tab.icon" class="tab-icon" />
                 <text class="tab-text">{{ tab.name }}</text>
             </view>
-        </view>
+        </view> -->
 
         <!-- 主题精选 -->
-        <view class="section">
-            <!-- <p class="section-title">| 舜耕有家 |</p> -->
+        <!--         <view class="section">
+            <p class="section-title">| 舜耕有家 |</p>
             <view class="theme-list">
                 <view v-for="(theme, index) in themeList" :key="index" class="theme-item" @click="goToTheme(theme, index)">
                     <image :src="theme.img" class="theme-img" mode="aspectFill" />
                     <text class="theme-text">{{ theme.title }}</text>
                 </view>
             </view>
-        </view>
+        </view> -->
 
         <!-- 精品民宿 -->
         <view class="section">
-            <p class="section-title">| 民宿推荐 |</p>
+            <view class="section-title">
+                <view class="title-name"> 民宿推荐 </view>
+                <view class="title-more" @click="goToMore('/pages/theme/theme')">查看更多</view>
+            </view>
             <view class="premium-list">
                 <view v-for="(premium, index) in homestayList" :key="index" class="premium-item" @click="goToDetail(premium)">
                     <image :src="premium.image" class="premium-img" mode="aspectFill" />
@@ -61,7 +64,10 @@
 
         <!-- 民宿攻略 -->
         <view class="section">
-            <p class="section-title">| 游玩攻略 |</p>
+            <view class="section-title">
+                <view class="title-name"> 游玩攻略 </view>
+                <view class="title-more" @click="goToMore('/pages/cart/cart')">查看更多</view>
+            </view>
             <view class="guide-list">
                 <view v-for="(guide, index) in guideList" :key="index" class="guide-item" @click="goToGuide(guide)">
                     <image :src="guide.img" class="guide-img" mode="widthFix" />
@@ -375,6 +381,12 @@ const goToDetail = (item: any) => {
     })
 }
 
+const goToMore = (path: string) => {
+    uni.switchTab({
+        url: path
+    })
+}
+
 const goToGuide = (guide: any) => {
     console.log('跳转到攻略：', guide.title)
     uni.navigateTo({
@@ -528,8 +540,8 @@ $text-color: #333;
     background-color: $bg-color;
 
     .swiper {
-        height: 800rpx;
         width: 100%;
+        height: 800rpx;
     }
 
     .banner-img {
@@ -546,10 +558,10 @@ $text-color: #333;
 
         .nav-tab {
             display: flex;
-            align-items: center;
             flex-direction: column;
-            text-align: center;
+            align-items: center;
             padding: 20rpx;
+            text-align: center;
 
             .tab-icon {
                 width: 60rpx;
@@ -564,13 +576,31 @@ $text-color: #333;
     }
 
     .section {
-        margin: 30rpx 0;
+        margin: 30rpx 20rpx;
+        background-color: #fff;
+        border-radius: 26rpx;
+        box-shadow: 0 0 10rpx rgba(0, 0, 0, 0.1);
 
         .section-title {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+
+            padding: 40rpx 20rpx;
             font-size: 32rpx;
-            text-align: center;
             color: $text-color;
-            margin: 40rpx;
+            text-align: center;
+            border-radius: 26rpx;
+
+            .title-name {
+                font-size: 30rpx;
+                font-weight: 700;
+            }
+            .title-more {
+                padding: 10rpx;
+                background-color: #eee;
+                border-radius: 10rpx;
+            }
         }
     }
 
@@ -583,10 +613,10 @@ $text-color: #333;
 
     .guide-list {
         display: flex;
-        justify-content: space-between;
         flex-wrap: wrap;
-        padding: 10px;
         gap: 20rpx;
+        justify-content: space-between;
+        padding: 10px;
         .guide-item {
             width: 48%;
             .guide-title {
@@ -615,8 +645,8 @@ $text-color: #333;
     .guide-item {
         position: relative;
         width: 30%;
-        border-radius: 12rpx;
         overflow: hidden;
+        border-radius: 12rpx;
         box-shadow: 0 2rpx 8rpx rgba(0, 0, 0, 0.1);
     }
 
@@ -632,10 +662,10 @@ $text-color: #333;
         bottom: 0;
         left: 0;
         width: 100%;
-        font-size: 28rpx;
-        text-align: center;
         padding: 10rpx;
+        font-size: 28rpx;
         color: #fff;
+        text-align: center;
     }
 
     .premium-info,
@@ -649,28 +679,27 @@ $text-color: #333;
     }
 
     .premium-desc {
+        display: -webkit-box;
+        margin: 10rpx 0;
+        overflow: hidden;
         font-size: 24rpx;
         color: #666;
-        margin: 10rpx 0;
-
-        display: -webkit-box;
-        -webkit-box-orient: vertical;
-        -webkit-line-clamp: 2; /* 设置为2表示显示2行 */
-        overflow: hidden;
         text-overflow: ellipsis;
+        -webkit-line-clamp: 2; /* 设置为2表示显示2行 */
+        -webkit-box-orient: vertical;
     }
 
     .price-box {
         display: flex;
-        justify-content: space-between;
         align-items: center;
-        text-align: right;
+        justify-content: space-between;
         margin-top: 10rpx;
+        text-align: right;
 
         .price {
             font-size: 32rpx;
-            color: $primary-color;
             font-weight: bold;
+            color: $primary-color;
         }
 
         .cart-icon {
@@ -685,10 +714,10 @@ $text-color: #333;
     }
 
     .discount-price {
-        font-size: 28rpx;
-        color: $primary-color;
-        font-weight: bold;
         margin-top: 10rpx;
+        font-size: 28rpx;
+        font-weight: bold;
+        color: $primary-color;
     }
 }
 </style>

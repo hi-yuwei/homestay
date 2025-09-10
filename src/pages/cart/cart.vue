@@ -453,10 +453,10 @@ onLoad(() => {})
 .cart-page {
     .guide-list {
         display: flex;
-        justify-content: space-between;
         flex-wrap: wrap;
-        padding: 10px;
         gap: 20rpx 10rpx;
+        justify-content: space-between;
+        padding: 10px;
         .guide-item {
             width: 350rpx;
             .guide-title {

@@ -1,5 +1,5 @@
 <template>
-    <view class="theme-container">
+    <view class="container">
         <custom-header> </custom-header>
 
         <!-- 房源列表 -->
@@ -10,7 +10,7 @@
                     <view class="title">{{ item.title }}</view>
                     <view class="address"><image class="icon-address" src="~@/static/images/icon-address.png" />{{ item.address }}</view>
 
-                    <view class="desc">{{ item.desc }}</view>
+                    <!-- <view class="desc">{{ item.desc }}</view> -->
 
                     <view class="price">
                         <text class="price-text">¥{{ item.price }}</text>
@@ -106,16 +106,16 @@ onReachBottom(() => {
 }
 
 .search-bar {
+    margin-bottom: 20rpx;
     font-size: 36rpx;
     font-weight: bold;
-    margin-bottom: 20rpx;
 }
 
 .list-container {
     padding: 20rpx;
+    overflow: hidden;
     background: white;
     border-radius: 16rpx;
-    overflow: hidden;
     box-shadow: 0 2rpx 8rpx rgba(0, 0, 0, 0.1);
 }
 
@@ -137,22 +137,22 @@ onReachBottom(() => {
     .title {
         font-size: 32rpx;
         font-weight: 600;
-        color: #333;
         line-height: 40rpx;
+        color: #333;
     }
 
     .desc {
-        font-size: 24rpx;
-        color: #666;
         margin: 20rpx 0 10rpx;
+        font-size: 24rpx;
         line-height: 30rpx;
+        color: #666;
     }
 
     .address {
+        position: relative;
         display: flex;
         align-items: center;
         margin-top: 20rpx;
-        position: relative;
         .icon-address {
             display: inline-block;
             width: 30rpx;
@@ -162,17 +162,17 @@ onReachBottom(() => {
     }
 
     .price {
-        margin: 10rpx 0;
         display: flex;
-        justify-content: flex-end;
-        align-items: center;
         gap: 10rpx;
+        align-items: center;
+        justify-content: flex-end;
+        margin: 10rpx 0;
     }
 
     .price-text {
         font-size: 36rpx;
-        color: #e64340;
         font-weight: bold;
+        color: #e64340;
     }
 }
 
@@ -184,9 +184,9 @@ onReachBottom(() => {
 .loading,
 .load-more,
 .no-more {
-    text-align: center;
     padding: 30rpx;
     font-size: 28rpx;
     color: #999;
+    text-align: center;
 }
 </style>
