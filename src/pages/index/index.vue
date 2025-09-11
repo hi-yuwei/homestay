@@ -537,6 +537,7 @@ $text-color: #333;
 
 .content {
     flex: 1;
+    padding-bottom: 20rpx;
     background-color: $bg-color;
 
     .swiper {
